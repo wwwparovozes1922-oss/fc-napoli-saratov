@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Артем Борисов — Профиль</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --text-gray: #64748b;
+      --green: #16a34a;
+      --green-dark: #1b3b34;
+      --green-darker: #142d27;
+      --green-light: #dcfce7;
+      --white-stripe: rgba(255, 255, 255, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    /* Тёмно-зелёный клубный баннер игрока — высоту не меняем */
+    .hero {
+      position: relative;
+      background: linear-gradient(120deg, var(--green-darker) 0%, var(--green-dark) 55%, #1f473e 100%);
+      color: #ffffff;
+      padding: 24px 20px 0;
+      min-height: 360px;
+      overflow: hidden;
+    }
+
+    /* Белые наклонные линии сзади игрока */
+    .hero-stripes {
+      position: absolute;
+      top: -24px;
+      right: 4%;
+      bottom: -24px;
+      display: flex;
+      align-items: stretch;
+      gap: 2cm;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-stripe {
+      width: 6px;
+      background: var(--white-stripe);
+      transform: skewX(-24deg);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    /* Эмблема клуба на фоне тёмно-зелёного баннера */
+    .hero-emblem {
+      position: absolute;
+      right: 30%;
+      top: 52%;
+      transform: translateY(-50%) rotate(-10deg);
+      width: clamp(220px, 34vw, 420px);
+      height: auto;
+      opacity: 0.08;
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.92rem;
+      margin-bottom: 24px;
+      opacity: 0.92;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .back-link:hover {
+      opacity: 1;
+      transform: translateX(-3px);
+    }
+
+    .back-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      align-items: end;
+    }
+
+    .hero-left {
+      padding-bottom: 34px;
+      max-width: 640px;
+    }
+
+    .player-name-big {
+      font-size: clamp(2.3rem, 5.5vw, 4rem);
+      font-weight: 900;
+      line-height: 0.96;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .role-row {
+      display: flex;
+      align-items: baseline;
+      gap: 28px;
+      margin-top: 20px;
+      text-transform: uppercase;
+    }
+
+    .role-pos {
+      font-size: clamp(1rem, 2.2vw, 1.35rem);
+      font-weight: 800;
+      letter-spacing: 0.6px;
+    }
+
+    .role-num {
+      font-size: clamp(1.1rem, 2.4vw, 1.45rem);
+      font-weight: 800;
+    }
+
+    .bio-row {
+      margin-top: 26px;
+    }
+
+    .bio-label {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.65);
+      margin-bottom: 5px;
+    }
+
+    .bio-val {
+      font-size: 1.05rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .hero-right {
+      position: absolute;
+      right: 9%;
+      bottom: 0;
+      z-index: 3;
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-end;
+      pointer-events: none;
+    }
+
+    .hero-photo {
+      width: auto;
+      max-width: 390px;
+      max-height: 275px;
+      object-fit: contain;
+      object-position: bottom right;
+      display: block;
+      transform: translateX(-90px) scale(1.12);
+      transform-origin: bottom right;
+      mix-blend-mode: lighten;
+      -webkit-mask-image: radial-gradient(ellipse 76% 88% at 58% 50%, #000 62%, transparent 100%);
+      mask-image: radial-gradient(ellipse 76% 88% at 58% 50%, #000 62%, transparent 100%);
+    }
+
+    /* Нижняя светлая часть со статистикой */
+    .content {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 20px 36px;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .stat-title {
+      color: var(--green);
+      font-size: 0.95rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .stat-box {
+      background: #f8fafc;
+      padding: 14px;
+      border-radius: 10px;
+      text-align: center;
+      border: 1px solid #e2e8f0;
+    }
+
+    .stat-val {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: var(--green);
+    }
+
+    .stat-lbl {
+      font-size: 0.78rem;
+      color: var(--text-gray);
+      margin-top: 4px;
+    }
+
+    @media (max-width: 760px) {
+      .hero {
+        min-height: auto;
+        padding-bottom: 16px;
+      }
+      .hero-stripes {
+        right: 2%;
+        gap: 1.1cm;
+      }
+      .hero-left {
+        padding-bottom: 14px;
+      }
+      .hero-right {
+        position: static;
+        justify-content: flex-end;
+        margin-top: 6px;
+      }
+      .hero-photo {
+        max-width: 300px;
+        max-height: 290px;
+        transform: translateX(-8px) scale(1.08);
+      }
+      .hero-emblem {
+        right: 5%;
+        top: 60%;
+        width: clamp(180px, 50vw, 260px);
+      }
+      .stat-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="hero-stripes" aria-hidden="true">
+      <span class="hero-stripe"></span>
+      <span class="hero-stripe"></span>
+      <span class="hero-stripe"></span>
+    </div>
+
+    <img src="napoli.png" alt="" class="hero-emblem" aria-hidden="true">
+
+    <div class="hero-inner">
+      <a href="roster.html" class="back-link">
+        <span class="back-circle">←</span>
+        <span>Ко всем игрокам</span>
+      </a>
+
+      <div class="hero-grid">
+        <div class="hero-left">
+          <h1 class="player-name-big">АРТЕМ<br>БОРИСОВ</h1>
+
+          <div class="role-row">
+            <div class="role-pos">ВРАТАРЬ</div>
+            <div class="role-num">№20</div>
+          </div>
+
+          <div class="bio-row">
+            <div>
+              <div class="bio-label">Дата рождения</div>
+              <div class="bio-val">20.10.1997</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <img src="borisov.png" alt="Артём Борисов" class="hero-photo">
+    </div>
+  </section>
+
+  <main class="content">
+    <div class="card">
+      <div class="stat-title">Статистика за клуб</div>
+      <div class="stat-grid">
+        <div class="stat-box"><div class="stat-val">0</div><div class="stat-lbl">Матчи</div></div>
+        <div class="stat-box"><div class="stat-val">0</div><div class="stat-lbl">Голы</div></div>
+        <div class="stat-box"><div class="stat-val">0</div><div class="stat-lbl">Пасы</div></div>
+        <div class="stat-box"><div class="stat-val">0</div><div class="stat-lbl">Гол + Пас</div></div>
+        <div class="stat-box"><div class="stat-val" style="color: #ca8a04;">0</div><div class="stat-lbl">Жёлтые карт.</div></div>
+        <div class="stat-box"><div class="stat-val" style="color: #dc2626;">0</div><div class="stat-lbl">Красные карт.</div></div>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>

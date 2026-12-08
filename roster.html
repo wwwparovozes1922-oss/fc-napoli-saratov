@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ФК Наполи — Состав</title>
+  <style>
+    :root {
+      --bg: #0f211c;
+      --card: #18342d;
+      --card-soft: #1e4138;
+      --text: #ffffff;
+      --text-muted: rgba(255, 255, 255, 0.72);
+      --green: #22c55e;
+      --green-bright: #4ade80;
+      --white-stripe: rgba(255, 255, 255, 0.22);
+      --green-dark: #1b3b34;
+      --green-darker: #142d27;
+      --border: rgba(255, 255, 255, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(155deg, var(--green-darker) 0%, var(--bg) 55%, #0a1713 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 18px 16px 48px;
+      overflow-x: hidden;
+    }
+
+    /* Полосы с правой стороны на протяжении скроллинга */
+    .scroll-stripes {
+      position: fixed;
+      top: -40px;
+      right: 22px;
+      bottom: -40px;
+      display: flex;
+      align-items: stretch;
+      gap: 2cm;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .scroll-stripe {
+      width: 6px;
+      background: var(--white-stripe);
+      transform: skewX(-24deg);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    header {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(120deg, var(--green-darker) 0%, var(--green-dark) 60%, #1f473e 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .header-stripes {
+      position: absolute;
+      top: -24px;
+      right: 16px;
+      bottom: -24px;
+      display: flex;
+      align-items: stretch;
+      gap: 2cm;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .header-stripe {
+      width: 6px;
+      background: var(--white-stripe);
+      transform: skewX(-24deg);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .brand-row,
+    header nav {
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .header-emblem {
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+      flex-shrink: 0;
+      display: block;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+    }
+
+    .title {
+      color: #ffffff;
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+
+    .sub {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      margin-top: 3px;
+    }
+
+    nav {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    nav a {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 8px 15px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      white-space: nowrap;
+      border: none;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    nav a:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    nav a.active {
+      background: var(--green);
+      color: #081711;
+    }
+
+    /* РАЗМЕР ЗАГОЛОВКА ПОЗИЦИИ ("ВРАТАРИ", "ПОЛУЗАЩИТНИКИ") */
+    .position-title {
+      font-size: 1.15rem;
+      color: var(--green-bright);
+      font-weight: 800;
+      margin: 22px 0 12px 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .roster-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .poster-link {
+      text-decoration: none;
+      display: block;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .poster-link:hover {
+      transform: translateY(-4px);
+      border-color: rgba(74, 222, 128, 0.55);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.42);
+    }
+
+    .poster {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: linear-gradient(145deg, #122822 0%, var(--green-dark) 55%, #16332c 100%);
+    }
+
+    .poster img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .poster::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(10, 23, 19, 0.88) 0%,
+        rgba(10, 23, 19, 0.32) 40%,
+        rgba(10, 23, 19, 0) 70%
+      );
+      pointer-events: none;
+    }
+
+    .poster-info {
+      position: absolute;
+      left: 18px;
+      bottom: 18px;
+      z-index: 2;
+      color: #ffffff;
+      text-transform: uppercase;
+      line-height: 1.05;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+    }
+
+    /* РАЗМЕР ИМЕНИ И НОМЕРА НА ПОСТЕРЕ */
+    .poster-name {
+      font-size: 1.45rem;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+    }
+
+    .poster-num {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--green-bright);
+      margin-top: 6px;
+    }
+
+    @media (max-width: 560px) {
+      .header-emblem {
+        width: 48px;
+        height: 48px;
+      }
+      .scroll-stripes {
+        right: 8px;
+        gap: 1.1cm;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-stripes" aria-hidden="true">
+    <span class="scroll-stripe"></span>
+    <span class="scroll-stripe"></span>
+    <span class="scroll-stripe"></span>
+  </div>
+
+  <div class="wrap">
+    <header>
+      <div class="header-stripes" aria-hidden="true">
+        <span class="header-stripe"></span>
+        <span class="header-stripe"></span>
+        <span class="header-stripe"></span>
+        <span class="header-stripe"></span>
+        <span class="header-stripe"></span>
+        <span class="header-stripe"></span>
+        <span class="header-stripe"></span>
+      </div>
+
+      <div class="brand-row">
+        <img src="napoli.png" alt="Эмблема ФК Наполи" class="header-emblem">
+        <div>
+          <div class="title">ФК НАПОЛИ САРАТОВ</div>
+          <div class="sub">Состав команды</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="index.html">Главная</a>
+        <a href="roster.html" class="active">Состав</a>
+        <a href="achievements.html">Достижения</a>
+      </nav>
+    </header>
+
+    <div class="position-title">Вратари</div>
+    <div class="roster-grid">
+
+      <a href="borisov.html" class="poster-link">
+        <div class="poster">
+          <img src="borisov.png" alt="Борисов Артём">
+          <div class="poster-info">
+            <div class="poster-name">АРТЕМ БОРИСОВ</div>
+            <div class="poster-num">№ 20</div>
+          </div>
+        </div>
+      </a>
+
+      <a href="tsoy.html" class="poster-link">
+        <div class="poster">
+          <div class="poster-info">
+            <div class="poster-name">АЛЕКСАНДР ЦОЙ</div>
+            <div class="poster-num">№ 1</div>
+          </div>
+        </div>
+      </a>
+
+    </div>
+
+    <div class="position-title">Полузащитники</div>
+    <div class="roster-grid">
+
+      <a href="salov.html" class="poster-link">
+        <div class="poster">
+          <img src="salovpng.png" alt="Николай Салов">
+          <div class="poster-info">
+            <div class="poster-name">НИКОЛАЙ САЛОВ</div>
+            <div class="poster-num">№ 77</div>
+          </div>
+        </div>
+      </a>
+
+      <a href="lemekhov.html" class="poster-link">
+        <div class="poster">
+            <img src="lemehov.png" alt="Максим Лемехов">
+          <div class="poster-info">
+            <div class="poster-name">МАКСИМ ЛЕМЕХОВ</div>
+            <div class="poster-num">№ 23</div>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</body>
+</html>
